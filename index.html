@@ -177,7 +177,8 @@ function defaultSettings() {
     difficulty: 'normal',
     quality: defaultQuality(),
     blood: true,
-    voiceVol: 0.85,
+    voiceVol: 0,
+    voiceOffV1: false,
     musicVol: 0.42,
     sfxVol: 0.72,
     shake: true,
@@ -296,6 +297,8 @@ function resetProgress() {
 }
 
 loadSave();
+// Captions-first (Dec 2026): voice defaults off; one-time migration for existing saves.
+if (!settings.voiceOffV1) { settings.voiceVol = 0; settings.voiceOffV1 = true; }
 
 /* ---------- audio ---------- */
 let audioCtx = null;
